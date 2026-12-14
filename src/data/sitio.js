@@ -2,6 +2,7 @@
 
 export const DOMINIO = "https://www.dentalmartin.es";
 export const INDEXAR = true; // false = oculta a Google (noindex y robots.txt cerrado)
+export const CORREO = "dentalmartinvalencia@gmail.com"; // correo de contacto de la clínica (aviso legal, privacidad y datos para Google)
 
 export const TEL = "+34681913331";
 export const TEL_VISIBLE = "681 91 33 31";
@@ -30,6 +31,7 @@ export const CLINICA_LD = {
   logo: `${DOMINIO}/img/logo-dental-martin-blanco.png`,
   image: `${DOMINIO}/img/fachada-dental-martin-jesus-valencia.jpg`,
   telephone: TEL,
+  email: CORREO,
   priceRange: "€€",
   address: {
     "@type": "PostalAddress",
@@ -104,7 +106,7 @@ export const pendiente = (v) => typeof v === "string" && v.trim().startsWith("["
 export const TITULAR = {
   razonSocial: "Dental Martín S.L.P.",
   cif: "B-26734525",
-  email: "[correo de contacto]",
+  email: CORREO,
   registroMercantil: "[Registro Mercantil de Valencia: tomo, folio, hoja e inscripción]",
   registroSanitario: "Registro sanitario nº 46166",
 };
