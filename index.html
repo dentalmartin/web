@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f0e0d" />
+    <link rel="icon" href="/img/monograma-m.png" />
+    <!--app-head-->
+    <script>
+      // Seguridad: si otra web intenta meter esta dentro de un marco (clickjacking), se oculta y se abre sola.
+      if (window.top !== window.self) {
+        document.documentElement.style.display = "none";
+        try { window.top.location.replace(window.location.href); } catch (e) {}
+      }
+      // Las animaciones de entrada solo se activan si hay JavaScript y la persona no ha pedido reducir el movimiento.
+      // Sin JS (o para Google) todo el contenido se ve desde el principio.
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/entry-client.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "dentalmartin-seguridad",
+  "private": true,
+  "type": "module",
+  "description": "Batería de ataques contra la web compilada (no se publica)",
+  "dependencies": { "puppeteer-core": "^26.1.0" }
+}
