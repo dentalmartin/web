@@ -837,6 +837,7 @@ a.persona-circulo:hover .pc-foto img:not(.pc-vacia) { transform: scale(1.05); }
 .pc-centrada { width: clamp(200px, 22vw, 280px); margin: 0 auto 22px; }
 .persona .pc-centrada + .rol, .persona { text-align: center; }
 .pc-perfil { width: min(100%, 380px); margin: 0 auto; }
+.perfil-cabecera .colegiado { margin-top: -6px; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tierra); }
 
 /* ------------------------------------------------------------ Escala tipográfica (nov 2026)
    Más contenida: títulos que ordenan sin gritar, para que el contenido llegue antes. */

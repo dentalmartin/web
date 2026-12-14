@@ -106,5 +106,5 @@ export const TITULAR = {
   cif: "B-26734525",
   email: "[correo de contacto]",
   registroMercantil: "[Registro Mercantil de Valencia: tomo, folio, hoja e inscripción]",
-  registroSanitario: "[número de registro sanitario del centro]",
+  registroSanitario: "Registro sanitario nº 46166",
 };

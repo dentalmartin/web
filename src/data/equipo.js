@@ -17,7 +17,7 @@ export const DOCTORES = [
     intro:
       "Fundó Dental Martín en el barrio de Jesús con una idea: que cada paciente salga de la consulta entendiendo su boca. Dirige la clínica y lleva personalmente todos los tratamientos de ortodoncia y ortodoncia invisible con Invisalign.",
     bio: [], // texto sobre el doctor; si está vacío, la sección no se muestra
-    colegiado: null, // número de colegiado: al ponerlo, aparece en el aviso legal y en información sanitaria
+    colegiado: "46003357", // número de colegiado/a (ICOEV): sale en su perfil, el aviso legal e información sanitaria
     areas: [
       "Ortodoncia invisible con Invisalign para adultos y adolescentes.",
       "Ortodoncia con brackets e interceptiva infantil.",
@@ -38,6 +38,7 @@ export const DOCTORES = [
       jobTitle: "Directora clínica y ortodoncista",
       worksFor: { "@id": `${DOMINIO}/#clinica` },
       knowsAbout: ["Ortodoncia", "Ortodoncia invisible", "Invisalign"],
+      identifier: { "@type": "PropertyValue", propertyID: "Número de colegiado (ICOEV)", value: "46003357" },
       url: `${DOMINIO}/equipo/dra-angela-martin`,
     },
   },
@@ -52,7 +53,7 @@ export const DOCTORES = [
     intro:
       "Lleva la cirugía oral y los implantes de la clínica, y también la prótesis que va sobre ellos: así el mismo profesional te acompaña de principio a fin.",
     bio: [], // texto sobre el doctor; si está vacío, la sección no se muestra
-    colegiado: null, // número de colegiado: al ponerlo, aparece en el aviso legal y en información sanitaria
+    colegiado: "46005127", // número de colegiado/a (ICOEV): sale en su perfil, el aviso legal e información sanitaria
     areas: [
       "Cirugía oral: extracciones complejas y muelas del juicio.",
       "Implantes dentales.",
@@ -72,6 +73,7 @@ export const DOCTORES = [
       jobTitle: "Odontólogo · Cirugía oral, implantes y prótesis",
       worksFor: { "@id": `${DOMINIO}/#clinica` },
       knowsAbout: ["Cirugía oral", "Implantes dentales", "Prótesis dental"],
+      identifier: { "@type": "PropertyValue", propertyID: "Número de colegiado (ICOEV)", value: "46005127" },
       url: `${DOMINIO}/equipo/dr-alejandro-martinez`,
     },
   },
@@ -86,7 +88,7 @@ export const DOCTORES = [
     intro:
       "Más de 20 años dedicado a la rehabilitación y la estética de la sonrisa: prótesis, carillas y diseño de sonrisa.",
     bio: [], // texto sobre el doctor; si está vacío, la sección no se muestra
-    colegiado: null, // número de colegiado: al ponerlo, aparece en el aviso legal y en información sanitaria
+    colegiado: "46002883", // número de colegiado/a (ICOEV): sale en su perfil, el aviso legal e información sanitaria
     areas: [
       "Prótesis fijas y removibles sobre dientes e implantes.",
       "Rehabilitación oral completa.",
@@ -110,6 +112,7 @@ export const DOCTORES = [
       worksFor: { "@id": `${DOMINIO}/#clinica` },
       alumniOf: "Universidad Alfonso X El Sabio",
       knowsAbout: ["Prótesis dental", "Rehabilitación oral", "Diseño de sonrisa", "Estética dental"],
+      identifier: { "@type": "PropertyValue", propertyID: "Número de colegiado (ICOEV)", value: "46002883" },
       url: `${DOMINIO}/equipo/dr-federico-mahiques`,
     },
   },
@@ -124,7 +127,7 @@ export const DOCTORES = [
     intro:
       "Se ocupa de la endodoncia y de la odontopediatría: salvar el diente propio siempre que se pueda y que los más pequeños vengan tranquilos a su revisión.",
     bio: [], // texto sobre el doctor; si está vacío, la sección no se muestra
-    colegiado: null, // número de colegiado: al ponerlo, aparece en el aviso legal y en información sanitaria
+    colegiado: "46004085", // número de colegiado/a (ICOEV): sale en su perfil, el aviso legal e información sanitaria
     areas: [
       "Endodoncia: tratamiento de conductos.",
       "Odontopediatría: revisiones, prevención y tratamientos para niños y niñas.",
@@ -143,6 +146,7 @@ export const DOCTORES = [
       jobTitle: "Odontóloga · Endodoncia y odontopediatría",
       worksFor: { "@id": `${DOMINIO}/#clinica` },
       knowsAbout: ["Endodoncia", "Odontopediatría"],
+      identifier: { "@type": "PropertyValue", propertyID: "Número de colegiado (ICOEV)", value: "46004085" },
       url: `${DOMINIO}/equipo/dra-mariana-gavila`,
     },
   },

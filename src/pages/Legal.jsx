@@ -30,7 +30,7 @@ function DatosSanitarios() {
         {!pendiente(TITULAR.registroSanitario) && <li><strong>Centro sanitario autorizado:</strong> {TITULAR.registroSanitario}</li>}
         <li><strong>Profesión regulada:</strong> odontología. Título obtenido en España.</li>
         <li><strong>Colegio profesional:</strong> Ilustre Colegio Oficial de Odontólogos y Estomatólogos de Valencia (ICOEV).</li>
-        {DOCTORES.filter((d) => d.colegiado).map((d) => <li key={d.slug}><strong>{d.nombre}:</strong> número de colegiado {d.colegiado}</li>)}
+        {DOCTORES.filter((d) => d.colegiado).map((d) => <li key={d.slug}><strong>{d.nombre}:</strong> número de {d.nombre.startsWith("Dra.") ? "colegiada" : "colegiado"} {d.colegiado}</li>)}
       </ul>
     </>
   );

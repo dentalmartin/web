@@ -23,6 +23,7 @@ export default function Doctor() {
             <span className="eyebrow">{d.rol}</span>
             <Titular as="h1" alCargar partes={[[d.nombre]]} />
             <Reveal as="p" className="lead" retraso={0.25}>{d.intro}</Reveal>
+            {d.colegiado && <Reveal as="p" className="colegiado" retraso={0.3}>{d.nombre.startsWith("Dra.") ? "Colegiada" : "Colegiado"} nº {d.colegiado} · ICOEV</Reveal>}
             <Reveal className="acciones" retraso={0.35}><BotonWA>Pedir cita con {d.corto.split(" ")[0]} {d.corto.split(" ")[1]}</BotonWA></Reveal>
           </div>
           <Reveal retraso={0.2}><span className="pc-foto pc-perfil">{FOTO_DOCTOR[d.slug].src ? <img src={FOTO_DOCTOR[d.slug].src} alt={FOTO_DOCTOR[d.slug].alt} /> : <img className="pc-vacia" src="/img/monograma-m.png" alt="" />}</span></Reveal>

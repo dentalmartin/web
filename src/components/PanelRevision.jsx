@@ -9,11 +9,6 @@ const CLAVE = "dm-revision";
 const DATOS = [
   ["correo", "Correo electrónico de contacto de la clínica"],
   ["registroMercantil", "Registro Mercantil (tomo, folio, hoja e inscripción)"],
-  ["registroSanitario", "Número de registro sanitario del centro"],
-  ["colegiadaAngela", "Número de colegiada de la Dra. Ángela Martín"],
-  ["colegiadoFederico", "Número de colegiado del Dr. Federico Mahiques"],
-  ["colegiadoAlejandro", "Número de colegiado del Dr. Alejandro Martínez"],
-  ["colegiadaMariana", "Número de colegiada de la Dra. Mariana Gavilá"],
   ["fotosNuevas", "Foto de Alejandro y foto de Mariana en buena calidad (de frente, cara y hombros)"],
   ["invisalign", "¿Sois proveedores Invisalign? ¿Qué nivel?"],
   ["brackets", "Ortodoncia con brackets: ¿revisiones cada 4 semanas o cada 4-6?"],
