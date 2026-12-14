@@ -2,10 +2,10 @@
 // los revisa y aprueba la asesoría de la clínica antes de publicar. Lo que va entre corchetes lo completa la clínica
 // (se toma de TITULAR en sitio.js). Cada sección: { h: título, p: [párrafos], li: [lista] }.
 
-import { TITULAR, DIRECCION, CP_CIUDAD, TEL_VISIBLE, DOMINIO } from "./sitio.js";
+import { TITULAR, DIRECCION, CP_CIUDAD, TEL_VISIBLE, DOMINIO, pendiente } from "./sitio.js";
 
 const RESPONSABLE = `${TITULAR.razonSocial}, con CIF ${TITULAR.cif} y domicilio en ${DIRECCION}, ${CP_CIUDAD}`;
-const CONTACTO = `por correo electrónico a ${TITULAR.email}, por escrito a ${DIRECCION}, ${CP_CIUDAD}, o en la propia clínica`;
+const CONTACTO = `${pendiente(TITULAR.email) ? "" : `por correo electrónico a ${TITULAR.email}, `}por escrito a ${DIRECCION}, ${CP_CIUDAD}, o en la propia clínica`;
 const WEB = DOMINIO.replace("https://", "");
 
 export const LEGAL = {

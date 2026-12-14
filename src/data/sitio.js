@@ -1,7 +1,7 @@
 // Datos comunes de la clínica. Deben coincidir con la ficha de Google (nombre, dirección y teléfono).
 
-export const DOMINIO = "https://www.dentalmartin.es"; // provisional hasta tener dominio
-export const INDEXAR = false; // BOCETO: poner a true al publicar (quita el noindex y abre robots.txt)
+export const DOMINIO = "https://www.dentalmartin.es";
+export const INDEXAR = true; // false = oculta a Google (noindex y robots.txt cerrado)
 
 export const TEL = "+34681913331";
 export const TEL_VISIBLE = "681 91 33 31";
@@ -96,6 +96,9 @@ export const COMO_LLEGAR = [
     ],
   },
 ];
+
+// Un dato «pendiente» va entre corchetes: no se muestra en la web hasta que la clínica lo confirme.
+export const pendiente = (v) => typeof v === "string" && v.trim().startsWith("[");
 
 // Datos del titular de la web (aviso legal y pie). Lo que va entre corchetes lo confirma la clínica.
 export const TITULAR = {

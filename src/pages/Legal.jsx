@@ -1,5 +1,5 @@
 import { CabeceraPagina } from "../components/ui.jsx";
-import { TITULAR, DIRECCION, CP_CIUDAD, TEL_VISIBLE, DOMINIO } from "../data/sitio.js";
+import { TITULAR, DIRECCION, CP_CIUDAD, TEL_VISIBLE, DOMINIO, pendiente } from "../data/sitio.js";
 import { DOCTORES } from "../data/equipo.js";
 import { LEGAL } from "../data/legal.js";
 
@@ -13,8 +13,8 @@ function Identificacion() {
         <li><strong>CIF:</strong> {TITULAR.cif}</li>
         <li><strong>Domicilio:</strong> {DIRECCION}, {CP_CIUDAD}</li>
         <li><strong>Teléfono:</strong> {TEL_VISIBLE}</li>
-        <li><strong>Correo electrónico:</strong> {TITULAR.email}</li>
-        <li><strong>Datos registrales:</strong> {TITULAR.registroMercantil}</li>
+        {!pendiente(TITULAR.email) && <li><strong>Correo electrónico:</strong> {TITULAR.email}</li>}
+        {!pendiente(TITULAR.registroMercantil) && <li><strong>Datos registrales:</strong> {TITULAR.registroMercantil}</li>}
         <li><strong>Sitio web:</strong> {DOMINIO.replace("https://", "")}</li>
       </ul>
     </>
@@ -27,10 +27,10 @@ function DatosSanitarios() {
     <>
       <h2>Centro y profesionales</h2>
       <ul>
-        <li><strong>Centro sanitario autorizado:</strong> {TITULAR.registroSanitario}</li>
+        {!pendiente(TITULAR.registroSanitario) && <li><strong>Centro sanitario autorizado:</strong> {TITULAR.registroSanitario}</li>}
         <li><strong>Profesión regulada:</strong> odontología. Título obtenido en España.</li>
         <li><strong>Colegio profesional:</strong> Ilustre Colegio Oficial de Odontólogos y Estomatólogos de Valencia (ICOEV).</li>
-        {DOCTORES.map((d) => <li key={d.slug}><strong>{d.nombre}:</strong> [número de colegiado]</li>)}
+        {DOCTORES.filter((d) => d.colegiado).map((d) => <li key={d.slug}><strong>{d.nombre}:</strong> número de colegiado {d.colegiado}</li>)}
       </ul>
     </>
   );
@@ -70,7 +70,7 @@ export default function Legal({ tipo }) {
               <p><button type="button" className="boton claro boton-peq" onClick={() => window.dispatchEvent(new Event("dm-abrir-cookies"))}>Configurar cookies</button></p>
             </>
           )}
-          <p className="nota-legal">Texto actualizado en noviembre de 2026. [Pendiente de revisión por la asesoría de la clínica.]</p>
+          <p className="nota-legal">Texto actualizado en diciembre de 2026.</p>
         </div>
       </section>
     </>

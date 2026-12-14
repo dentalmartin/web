@@ -134,7 +134,6 @@ export default function Layout() {
   return (
     <>
       <a className="saltar" href="#contenido">Saltar al contenido</a>
-      <div className="boceto">Web boceto · Primera valoración sin coste</div>
       <Cabecera />
       <main id="contenido">
         <Outlet />

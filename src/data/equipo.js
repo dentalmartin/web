@@ -1,6 +1,6 @@
 import { DOMINIO } from "./sitio.js";
 
-// Lo que está entre corchetes lo completa la clínica (número de colegiado).
+// Lo que falta lo completa la clínica: número de colegiado (colegiado) y, si se quiere, un texto (bio).
 
 // Formación (título y año) oculta de momento en los perfiles. Poner a true para volver a mostrarla.
 export const MOSTRAR_FORMACION = false;
@@ -16,9 +16,8 @@ export const DOCTORES = [
     frase: "Fundó la clínica con una idea sencilla: que cada paciente entienda su boca y su tratamiento.",
     intro:
       "Fundó Dental Martín en el barrio de Jesús con una idea: que cada paciente salga de la consulta entendiendo su boca. Dirige la clínica y lleva personalmente todos los tratamientos de ortodoncia y ortodoncia invisible con Invisalign.",
-    bio: [
-      "[Número de colegiada en el Colegio Oficial de Dentistas de Valencia.]",
-    ],
+    bio: [], // texto sobre el doctor; si está vacío, la sección no se muestra
+    colegiado: null, // número de colegiado: al ponerlo, aparece en el aviso legal y en información sanitaria
     areas: [
       "Ortodoncia invisible con Invisalign para adultos y adolescentes.",
       "Ortodoncia con brackets e interceptiva infantil.",
@@ -52,9 +51,8 @@ export const DOCTORES = [
     frase: "Cirugía oral, implantes y la prótesis que va sobre ellos, con el mismo responsable de principio a fin.",
     intro:
       "Lleva la cirugía oral y los implantes de la clínica, y también la prótesis que va sobre ellos: así el mismo profesional te acompaña de principio a fin.",
-    bio: [
-      "[Número de colegiado.]",
-    ],
+    bio: [], // texto sobre el doctor; si está vacío, la sección no se muestra
+    colegiado: null, // número de colegiado: al ponerlo, aparece en el aviso legal y en información sanitaria
     areas: [
       "Cirugía oral: extracciones complejas y muelas del juicio.",
       "Implantes dentales.",
@@ -87,9 +85,8 @@ export const DOCTORES = [
     frase: "Más de 20 años dedicado a la rehabilitación y la estética de la sonrisa.",
     intro:
       "Más de 20 años dedicado a la rehabilitación y la estética de la sonrisa: prótesis, carillas y diseño de sonrisa.",
-    bio: [
-      "[Número de colegiado.]",
-    ],
+    bio: [], // texto sobre el doctor; si está vacío, la sección no se muestra
+    colegiado: null, // número de colegiado: al ponerlo, aparece en el aviso legal y en información sanitaria
     areas: [
       "Prótesis fijas y removibles sobre dientes e implantes.",
       "Rehabilitación oral completa.",
@@ -126,9 +123,8 @@ export const DOCTORES = [
     frase: "Salvar el diente propio siempre que se pueda, y que los más pequeños vengan contentos al dentista.",
     intro:
       "Se ocupa de la endodoncia y de la odontopediatría: salvar el diente propio siempre que se pueda y que los más pequeños vengan tranquilos a su revisión.",
-    bio: [
-      "[Número de colegiada.]",
-    ],
+    bio: [], // texto sobre el doctor; si está vacío, la sección no se muestra
+    colegiado: null, // número de colegiado: al ponerlo, aparece en el aviso legal y en información sanitaria
     areas: [
       "Endodoncia: tratamiento de conductos.",
       "Odontopediatría: revisiones, prevención y tratamientos para niños y niñas.",

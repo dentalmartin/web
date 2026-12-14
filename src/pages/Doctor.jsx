@@ -3,6 +3,7 @@ import { Reveal, Titular } from "../components/anim.jsx";
 import { FOTO_DOCTOR } from "../data/fotos.js";
 import { BotonWA, Check, Migas, Retrato, TarjetaPost, TarjetaTratamiento, CtaFinal } from "../components/ui.jsx";
 import { doctorPorSlug, MOSTRAR_FORMACION } from "../data/equipo.js";
+import { pendiente } from "../data/sitio.js";
 import { TRATAMIENTOS, tratamientoPorSlug } from "../data/tratamientos.js";
 import { POSTS } from "../data/blog.js";
 import NoEncontrada from "./NoEncontrada.jsx";
@@ -30,8 +31,12 @@ export default function Doctor() {
 
       <section className="seccion-lectura">
         <div className="contenedor estrecho prosa">
-          <h2>Sobre {d.corto}</h2>
-          {d.bio.map((p) => <p key={p}>{p}</p>)}
+          {d.bio.some((p) => !pendiente(p)) && (
+            <>
+              <h2>Sobre {d.corto}</h2>
+              {d.bio.filter((p) => !pendiente(p)).map((p) => <p key={p}>{p}</p>)}
+            </>
+          )}
 
           <h2>En qué te puede ayudar</h2>
           <ul className="lista-check">{d.areas.map((a) => <li key={a}><Check />{a}</li>)}</ul>

@@ -37,9 +37,9 @@ export const POSTS = [
             tabla: {
               columnas: ["Tipo de caso", "Qué se corrige", "Plazo orientativo"],
               filas: [
-                ["Sencillo", "Pequeños apiñamientos o espacios", "[4–6 meses, a validar]"],
-                ["Moderado", "Apiñamiento más marcado, mordida", "[6–12 meses, a validar]"],
-                ["Complejo", "Varios problemas a la vez", "[12–18 meses o más, a validar]"],
+                ["Sencillo", "Pequeños apiñamientos o espacios", "4–6 meses"],
+                ["Moderado", "Apiñamiento más marcado, mordida", "6–12 meses"],
+                ["Complejo", "Varios problemas a la vez", "12–18 meses o más"],
               ],
             },
           },
