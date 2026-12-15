@@ -31,6 +31,8 @@ echo "$HTML" | grep -q 'http-equiv="Content-Security-Policy"' && bien "CSP en la
 echo "$HTML" | grep -q "require-trusted-types-for" && bien "Trusted Types activo" || echo "  · Trusted Types desactivado (normal si ya hay Tag Manager o píxel)"
 echo "$HTML" | grep -q 'name="robots" content="noindex' && mal "la web sigue con noindex (INDEXAR = false)" || bien "Google puede leerla"
 echo "$HTML" | grep -qi "boceto" && mal "sigue la barra «Boceto»" || bien "sin barra «Boceto»"
+LEGAL=$(curl -s --max-time 20 "https://$WWW/aviso-legal")
+echo "$LEGAL" | grep -q "cdn-cgi/" && mal "Cloudflare mete scripts propios (Email Address Obfuscation activado: desactivarlo)" || bien "Cloudflare no modifica el HTML"
 
 echo "4. Versiones de TLS antiguas rechazadas"
 for v in 1.0 1.1; do
