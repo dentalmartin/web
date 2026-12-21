@@ -42,7 +42,7 @@ jobs:
           if find dist -name "*.map" -o -name ".env*" -o -name "_headers" | grep -q .; then echo "Archivo no permitido en dist"; exit 1; fi
           for f in $(find dist -name "*.html"); do grep -q 'http-equiv="Content-Security-Policy"' "$f" || { echo "Falta la CSP en $f"; exit 1; }; done
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
 
