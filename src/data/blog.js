@@ -10,7 +10,8 @@ export const CATEGORIAS_BLOG = [
   { id: "estetica", nombre: "Estética" },
 ];
 
-export const POSTS = [
+// Artículos con borrador: true solo se ven en local (npm run dev): no se publican hasta que la clínica los apruebe.
+const TODOS_LOS_POSTS = [
   {
     slug: "cuanto-dura-ortodoncia-invisible",
     titulo: "¿Cuánto dura un tratamiento de ortodoncia invisible?",
@@ -239,7 +240,109 @@ export const POSTS = [
       { q: "¿Cuánto tarda?", a: "El estudio y la prueba se hacen en una o dos citas. El tratamiento, desde unas semanas a unos meses." },
     ],
   },
+  {
+    slug: "carillas-dentales-composite-o-porcelana",
+    // Borrador: lo ha redactado El Atelier. Se publica cuando la clínica lo apruebe y el Dr. Mahiques valide los datos.
+    borrador: true,
+    titulo: "Carillas dentales: composite o porcelana, cuál elegir",
+    cat: "estetica",
+    catNombre: "Estética",
+    autor: "dr-federico-mahiques",
+    fecha: "2026-12-21",
+    minutos: 6,
+    resumen: "Qué son, en qué se diferencian, para quién tienen sentido y cómo es el proceso, contado por el Dr. Federico Mahiques.",
+    seo: {
+      titulo: "Carillas dentales en Valencia: composite o porcelana | Dental Martín",
+      descripcion: "Carillas de composite o de porcelana: diferencias, para quién son y cómo es el proceso. Lo explica el Dr. Federico Mahiques en Dental Martín (Jesús, Valencia).",
+    },
+    respuesta:
+      "Las carillas son láminas finas que se adhieren a la cara visible del diente para cambiar su forma, tamaño o color. Las de composite se hacen en la clínica, normalmente en una cita. Las de porcelana se fabrican en laboratorio y mantienen mejor el color con los años. El Dr. Federico Mahiques te ayuda a elegir según tu boca y lo que buscas.",
+    tratamiento: "estetica-dental",
+    secciones: [
+      {
+        id: "que-son",
+        titulo: "Qué son las carillas dentales",
+        bloques: [
+          { p: "Una carilla es una lámina fina del color del diente que se pega sobre su cara visible. Sirve para corregir la forma, el tamaño o el color de uno o varios dientes." },
+          { p: "En Dental Martín, en el barrio de Jesús (Valencia), las carillas las planifica y coloca el Dr. Federico Mahiques, responsable de prótesis y estética. Su criterio es sencillo: tocar el diente lo menos posible y que el resultado se vea natural." },
+        ],
+      },
+      {
+        id: "diferencias",
+        titulo: "Composite o porcelana: las diferencias",
+        bloques: [
+          { p: "Las dos opciones funcionan. Lo que cambia es cómo se hacen, cómo envejecen y cómo se reparan." },
+          {
+            tabla: {
+              columnas: ["", "Composite", "Porcelana"],
+              filas: [
+                ["Dónde se hace", "En la clínica, directamente sobre el diente", "En el laboratorio, a partir de un escaneo"],
+                ["Citas", "Normalmente una", "Normalmente dos o tres"],
+                ["Color con los años", "Puede perder brillo; se repule en revisión", "Muy estable"],
+                ["Si se daña", "Se repara en consulta", "Suele cambiarse la carilla"],
+                ["Precio", "Más económico", "Mayor inversión"],
+              ],
+            },
+          },
+          {
+            consulta: {
+              pregunta: "¿Cuál es mejor?",
+              respuesta: "Ninguna es mejor en todos los casos. Para retocar uno o dos dientes, el composite suele bastar. Para cambiar el color y la forma de toda la sonrisa, la porcelana suele dar un resultado más estable. Lo decidimos contigo en la valoración.",
+            },
+          },
+        ],
+      },
+      {
+        id: "para-quien",
+        titulo: "Para quién tienen sentido",
+        bloques: [
+          {
+            ul: [
+              "Dientes con manchas que no mejoran con un blanqueamiento.",
+              "Dientes desgastados, con el borde roto o irregular.",
+              "Pequeños espacios entre dientes.",
+              "Dientes con una forma o un tamaño que desentona.",
+            ],
+          },
+          { p: "No siempre son la primera opción. Si los dientes están torcidos, a veces es mejor alinearlos antes con ortodoncia invisible. Si solo molesta el color, puede bastar un blanqueamiento. Y si hay caries o problemas de encías, primero se tratan." },
+        ],
+      },
+      {
+        id: "proceso",
+        titulo: "Cómo es el proceso con el Dr. Mahiques",
+        bloques: [
+          {
+            ul: [
+              "Revisión y limpieza: comprobamos que la boca está sana.",
+              "Estudio: fotos, escaneo 3D y conversación sobre lo que te gustaría cambiar.",
+              "Prueba en boca: cuando el caso lo pide, una maqueta provisional para que veas el resultado antes de empezar.",
+              "Preparación: en composite, a veces no hace falta tocar el diente; en porcelana, suele hacerse un tallado mínimo.",
+              "Colocación y ajuste de la mordida.",
+              "Revisión para comprobar que todo está bien.",
+            ],
+          },
+          { p: "Antes de empezar te damos el plan y el presupuesto por escrito." },
+        ],
+      },
+      {
+        id: "cuidados",
+        titulo: "Cómo se cuidan",
+        bloques: [
+          { p: "Las carillas se cuidan como los dientes naturales: cepillado, limpieza entre dientes y revisiones. Conviene no morder objetos duros, como bolígrafos o uñas. Si aprietas o rechinas los dientes por la noche, te recomendaremos una férula de descarga para protegerlas." },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "¿Duele ponerse carillas?", a: "No suele doler. Cuando hace falta preparar el diente, usamos anestesia local." },
+      { q: "¿Cuánto duran las carillas?", a: "Depende del material, de la mordida y de los hábitos. Con revisiones y buenos cuidados duran muchos años. La porcelana suele durar más que el composite." },
+      { q: "¿Se pueden blanquear las carillas?", a: "No. El material no cambia de color con un blanqueamiento. Por eso, si quieres aclarar el resto de dientes, lo hacemos antes de colocarlas." },
+      { q: "¿Cuánto cuestan las carillas en Valencia?", a: "Depende del material y del número de dientes. Te damos el precio cerrado por escrito tras la valoración." },
+      { q: "¿Quién pone las carillas en Dental Martín?", a: "Las planifica y coloca el Dr. Federico Mahiques, responsable de prótesis y estética de la clínica." },
+    ],
+  },
 ];
+
+export const POSTS = TODOS_LOS_POSTS.filter((p) => !p.borrador || import.meta.env?.DEV);
 
 // Sin prototipo: una dirección como /…/constructor o /…/__proto__ no encuentra nada.
 export const postPorSlug = Object.assign(Object.create(null), Object.fromEntries(POSTS.map((p) => [p.slug, p])));

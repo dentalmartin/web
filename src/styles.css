@@ -936,3 +936,7 @@ h3, .h3 { font-size: clamp(1.1rem, 1.4vw, 1.3rem); }
 .rev-resumen { margin: 0; white-space: pre-wrap; font: 0.78rem/1.5 ui-monospace, monospace; background: var(--hueso); border-radius: 10px; padding: 12px; max-height: 50vh; overflow: auto; }
 .rev-copiar { background: var(--negro); color: #fff; border: 0; border-radius: 100px; padding: 14px; font: 600 0.85rem var(--sans); cursor: pointer; }
 @media (max-width: 640px) { .rev-boton { top: auto; bottom: 74px; transform: none; } .rev-panel { top: 70px; bottom: 70px; } }
+
+/* Cierre de las fichas con texto de la clínica (endodoncia, odontopediatría, diversidad funcional) */
+.cierre-trat > div { flex: 1 1 420px; }
+.cierre-trat p + p { margin-top: 8px; }

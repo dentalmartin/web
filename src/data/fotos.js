@@ -42,6 +42,7 @@ export const FOTO_RESTO_EQUIPO = [m("equipo-odontologa"), m("equipo-odontopediat
 export const TRATAMIENTO_REAL = new Set([
   "ortodoncia-invisible", "ortodoncia", "diseno-de-sonrisa", "cirugia-oral-implantes", "protesis-rehabilitacion-oral",
   "odontopediatria", "estetica-dental", "endodoncia", "periodoncia", "limpieza-revision", // limpieza: foto real del gabinete
+  "pacientes-diversidad-funcional", // de momento, foto real del gabinete (recortada)
 ]);
 export const FOTO_TRATAMIENTO = (slug) => (TRATAMIENTO_REAL.has(slug) ? `/img/tratamientos/${slug}.jpg` : m(`trat-${slug}`));
 
@@ -49,6 +50,7 @@ export const FOTO_POST = {
   "cuanto-dura-ortodoncia-invisible": "/img/tratamientos/ortodoncia-invisible.jpg",
   "primera-visita-dentista-ninos": "/img/tratamientos/odontopediatria.jpg",
   "que-es-diseno-de-sonrisa": "/img/tratamientos/diseno-de-sonrisa.jpg",
+  "carillas-dentales-composite-o-porcelana": "/img/tratamientos/estetica-dental.jpg",
 };
 
 // Galería de La clínica: fotos REALES.

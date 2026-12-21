@@ -25,11 +25,12 @@
 - [Diseño de sonrisa](https://www.dentalmartin.es/tratamientos/diseno-de-sonrisa)
 - [Cirugía oral e implantes](https://www.dentalmartin.es/tratamientos/cirugia-oral-implantes)
 - [Prótesis y rehabilitación oral](https://www.dentalmartin.es/tratamientos/protesis-rehabilitacion-oral)
-- [Odontopediatría y pacientes especiales](https://www.dentalmartin.es/tratamientos/odontopediatria)
+- [Odontopediatría](https://www.dentalmartin.es/tratamientos/odontopediatria)
 - [Estética dental](https://www.dentalmartin.es/tratamientos/estetica-dental)
 - [Endodoncia](https://www.dentalmartin.es/tratamientos/endodoncia)
 - [Periodoncia](https://www.dentalmartin.es/tratamientos/periodoncia)
 - [Limpieza y revisión](https://www.dentalmartin.es/tratamientos/limpieza-revision)
+- [Pacientes con diversidad funcional](https://www.dentalmartin.es/tratamientos/pacientes-diversidad-funcional)
 
 ## Más información
 

@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Link, useParams } from "react-router";
 import { Reveal, Titular } from "../components/anim.jsx";
 import { BotonWA, Check, Faq, Flecha, Foto, Migas, Retrato, TarjetaTratamiento, CtaFinal } from "../components/ui.jsx";
@@ -7,6 +8,28 @@ import { GRUPOS, TRATAMIENTOS, tratamientoPorSlug } from "../data/tratamientos.j
 import { doctorPorSlug } from "../data/equipo.js";
 import { postPorSlug } from "../data/blog.js";
 import NoEncontrada from "./NoEncontrada.jsx";
+
+// Bloques de texto de una ficha: un texto es un párrafo; { fuerte } un párrafo en negrita;
+// { lista: [...] } una lista con check (cada elemento, texto o { t, d } con el título en negrita).
+function Bloques({ b }) {
+  return b.map((x, i) => {
+    if (typeof x === "string") return <p key={i}>{x}</p>;
+    if (x.fuerte) return <p key={i}><strong>{x.fuerte}</strong></p>;
+    if (x.lista) {
+      return (
+        <ul key={i} className="lista-check">
+          {x.lista.map((it) => (
+            <li key={typeof it === "string" ? it : it.t}>
+              <Check />
+              {typeof it === "string" ? it : <span><strong>{it.t}:</strong> {it.d}</span>}
+            </li>
+          ))}
+        </ul>
+      );
+    }
+    return null;
+  });
+}
 
 export default function Tratamiento() {
   const { slug } = useParams();
@@ -20,7 +43,8 @@ export default function Tratamiento() {
     ["que-es", "Qué es"],
     ["para-quien", "Para quién es"],
     ...(t.destacado ? [["por-que", t.destacado.eyebrow]] : []),
-    ["paso-a-paso", "Paso a paso"],
+    ...(t.apartados || []).map((a) => [a.id, a.indice]),
+    ["paso-a-paso", t.pasosIndice || "Paso a paso"],
     ["dudas", "Lo que más preocupa"],
     ["despues", "Después del tratamiento"],
     ["quien", "Quién lo hace"],
@@ -66,14 +90,13 @@ export default function Tratamiento() {
               <p>{t.resumen}</p>
             </div>
 
-            <h2 id="que-es">Qué es</h2>
-            {t.queEs.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
+            <h2 id="que-es">{t.queEsTitulo || "Qué es"}</h2>
+            <Bloques b={t.queEs} />
 
-            <h2 id="para-quien">Para quién es</h2>
-            <p>Está indicado, entre otros casos, para:</p>
-            <ul className="lista-check">
-              {t.paraQuien.map((x) => <li key={x}><Check />{x}</li>)}
-            </ul>
+            <h2 id="para-quien">{t.paraQuienTitulo || "Para quién es"}</h2>
+            <Bloques b={t.paraQuienIntro || ["Está indicado, entre otros casos, para:"]} />
+            <Bloques b={[{ lista: t.paraQuien }]} />
+            {t.paraQuienNota && <Bloques b={t.paraQuienNota} />}
 
             {t.destacado && (
               <div className="bloque-destacado" id="por-que">
@@ -108,7 +131,15 @@ export default function Tratamiento() {
               </div>
             )}
 
-            <h2 id="paso-a-paso">Paso a paso</h2>
+            {(t.apartados || []).map((a) => (
+              <Fragment key={a.id}>
+                <h2 id={a.id}>{a.titulo}</h2>
+                <Bloques b={a.bloques} />
+              </Fragment>
+            ))}
+
+            <h2 id="paso-a-paso">{t.pasosTitulo || "Paso a paso"}</h2>
+            {t.pasosIntro && <Bloques b={t.pasosIntro} />}
             <ol className="pasos-lista">
               {t.pasos.map((p, i) => (
                 <Reveal as="li" key={p.t} retraso={0.04 * i}>
@@ -126,8 +157,8 @@ export default function Tratamiento() {
               <BotonWA className="blanco">Escríbenos</BotonWA>
             </div>
 
-            <h2 id="dudas">Lo que más preocupa antes de empezar</h2>
-            <p>Son las dudas que más escuchamos en consulta. Es normal tenerlas, y preferimos hablarlas antes.</p>
+            <h2 id="dudas">{t.dudasTitulo || "Lo que más preocupa antes de empezar"}</h2>
+            <Bloques b={t.dudasIntro || ["Son las dudas que más escuchamos en consulta. Es normal tenerlas, y preferimos hablarlas antes."]} />
             <div className="dudas">
               {t.dudas.map((d, i) => (
                 <Reveal key={d.q} className="duda" retraso={(i % 2) * 0.08}>
@@ -137,10 +168,11 @@ export default function Tratamiento() {
               ))}
             </div>
 
-            <h2 id="despues">Después del tratamiento</h2>
-            {t.despues.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
+            <h2 id="despues">{t.despuesTitulo || "Después del tratamiento"}</h2>
+            <Bloques b={t.despues} />
 
-            <h2 id="quien">Quién lo hace</h2>
+            <h2 id="quien">{t.quienTitulo || "Quién lo hace"}</h2>
+            {t.quienTexto && <Bloques b={t.quienTexto} />}
             {doctor ? (
               <Link className="bio" to={`/equipo/${doctor.slug}`}>
                 <Retrato inicial={doctor.inicial} nota="" />
@@ -151,12 +183,24 @@ export default function Tratamiento() {
                   <span className="enlace-flecha">Ver perfil <Flecha /></span>
                 </div>
               </Link>
+            ) : t.quienTexto ? (
+              <p><Link to="/equipo">Conoce al equipo de Dental Martín</Link>.</p>
             ) : (
               <p>Lo realiza el equipo de Dental Martín, coordinado por la Dra. Ángela Martín. En la primera visita te presentamos a quien llevará tu tratamiento. <Link to="/equipo">Conoce al equipo</Link>.</p>
             )}
 
-            <h2 id="preguntas">Preguntas frecuentes</h2>
+            <h2 id="preguntas">{t.preguntasTitulo || "Preguntas frecuentes"}</h2>
             <Faq faqs={t.faqs} />
+
+            {t.cierre && (
+              <div className="cta-linea cierre-trat">
+                <div>
+                  <h3>{t.cierre.titulo}</h3>
+                  <Bloques b={t.cierre.bloques} />
+                </div>
+                <BotonWA className="blanco">Pedir cita</BotonWA>
+              </div>
+            )}
 
             {post && (
               <Link className="leer-mas" to={`/blog/${post.slug}`}>
