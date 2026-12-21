@@ -298,7 +298,7 @@ export const TRATAMIENTOS = [
     titulo: ["Prótesis y rehabilitación oral", "para volver a masticar con comodidad"],
     grupo: "cirugia",
     cats: ["adultos", "cirugia"],
-    quien: "dr-alejandro-martinez",
+    quien: "dr-federico-mahiques",
     descripcion: "Coronas, puentes y dentaduras, también fijas sobre implantes.",
     seo: {
       titulo: "Prótesis dentales en Valencia (Jesús) | Dental Martín",
