@@ -36,6 +36,29 @@ export const BotonWA = ({ children = "Pedir cita", className = "" }) => (
   <a className={`boton ${className}`} href={WA} target="_blank" rel="noopener">{children}</a>
 );
 
+const waTexto = (t) => `https://wa.me/${TEL.replace("+", "")}?text=${encodeURIComponent(t)}`;
+
+/**
+ * Llamada a la acción obligatoria de los artículos del blog: pedir cita, primera valoración
+ * sin coste y consulta por WhatsApp. Cada botón lleva data-cta para medir cuál se pulsa.
+ */
+export function CtaBlog({ tema, titulo = "¿Quieres saberlo en tu caso?", texto = "Te lo explicamos en consulta, con el plan y el presupuesto por escrito. La primera valoración es sin coste." }) {
+  return (
+    <div className="cta-linea cta-blog">
+      <div>
+        <h3>{titulo}</h3>
+        <p>{texto}</p>
+      </div>
+      <div className="cta-blog-botones">
+        <a className="boton blanco" data-cta="cita" href={waTexto("Hola, quiero pedir cita en Dental Martín")} target="_blank" rel="noopener">Pedir cita</a>
+        <a className="boton contorno-claro" data-cta="valoracion" href={waTexto("Hola, quiero pedir la primera valoración sin coste en Dental Martín")} target="_blank" rel="noopener">Valoración sin coste</a>
+        <a className="boton contorno-claro" data-cta="consulta" href={waTexto(`Hola, tengo una consulta${tema ? ` sobre ${tema}` : ""}`)} target="_blank" rel="noopener">Consulta por WhatsApp</a>
+      </div>
+      <p className="cta-blog-tel">O llámanos al <a className="cta-tel" href={`tel:${TEL}`} data-cta="llamada">{TEL_VISIBLE}</a>.</p>
+    </div>
+  );
+}
+
 /** Cabecera de las páginas interiores: migas, antetítulo, titular revelado y entradilla. */
 export function CabeceraPagina({ migas, eyebrow, partes, lead, children, className = "" }) {
   return (

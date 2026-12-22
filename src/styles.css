@@ -426,7 +426,7 @@ a:hover .flecha { transform: translateX(4px); }
 .prosa > h2, .prosa > div > h2, .prosa .bloque-destacado h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); margin-top: 2.2em; scroll-margin-top: 100px; }
 .prosa h2:first-child { margin-top: 0; }
 .prosa p, .prosa li { color: var(--tinta); }
-.prosa a:not(.boton):not(.enlace-flecha):not(.bio):not(.leer-mas):not(.post) { color: var(--negro); text-decoration-color: var(--tierra); text-underline-offset: 3px; }
+.prosa a:not(.boton):not(.enlace-flecha):not(.bio):not(.leer-mas):not(.post):not(.cta-tel) { color: var(--negro); text-decoration-color: var(--tierra); text-underline-offset: 3px; }
 .respuesta { background: var(--hueso); border-left: 2px solid var(--tierra); border-radius: 0 var(--radio) var(--radio) 0; padding: 26px 30px; margin-bottom: 8px; }
 .respuesta strong { display: block; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--tierra); margin-bottom: 8px; }
 .respuesta p { margin: 0; font-size: 1.1rem; color: var(--negro); }
@@ -940,3 +940,11 @@ h3, .h3 { font-size: clamp(1.1rem, 1.4vw, 1.3rem); }
 /* Cierre de las fichas con texto de la clínica (endodoncia, odontopediatría, diversidad funcional) */
 .cierre-trat > div { flex: 1 1 420px; }
 .cierre-trat p + p { margin-top: 8px; }
+
+/* Llamada a la acción de los artículos: tres botones y teléfono */
+.cta-blog > div:first-child { flex: 1 1 320px; }
+.cta-blog-botones { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta-blog .boton { white-space: nowrap; }
+.cta-linea .cta-blog-tel { flex-basis: 100%; font-size: 0.88rem; }
+.prosa .cta-blog-tel a, .cta-blog-tel a { color: var(--blanco); background: none; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) { .cta-blog-botones { width: 100%; } .cta-blog .boton { flex: 1 1 100%; justify-content: center; text-align: center; } }

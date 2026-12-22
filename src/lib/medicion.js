@@ -86,7 +86,7 @@ export function escucharConversiones() {
     const enlace = e.target.closest("a[href^='https://wa.me'], a[href^='tel:']");
     if (!enlace) return;
     const canal = enlace.href.startsWith("tel:") ? "llamada" : "whatsapp";
-    window.dataLayer.push({ event: "contacto", canal, pagina: location.pathname });
+    window.dataLayer.push({ event: "contacto", canal, cta: enlace.dataset.cta || "general", pagina: location.pathname });
     if (window.fbq) window.fbq("track", "Contact", { content_name: canal });
   });
 }

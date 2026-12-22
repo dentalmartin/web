@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router";
 import { Reveal, Titular } from "../components/anim.jsx";
-import { BotonWA, Check, Faq, Flecha, Foto, Migas, Retrato, TarjetaPost } from "../components/ui.jsx";
+import { CtaBlog, Check, Faq, Flecha, Foto, Migas, Retrato, TarjetaPost } from "../components/ui.jsx";
 import { FOTO_POST, FOTO_DOCTOR } from "../data/fotos.js";
 import { BarraLectura, Indice } from "../components/Indice.jsx";
 import { POSTS, postPorSlug } from "../data/blog.js";
@@ -75,15 +75,12 @@ export default function Articulo() {
                 <div key={s.id}>
                   <h2 id={s.id}>{s.titulo}</h2>
                   {s.bloques.map((b, j) => <Bloque key={j} b={b} />)}
-                  {i === 1 && (
-                    <div className="cta-linea">
-                      <div><h3>¿Quieres saberlo en tu caso?</h3><p>Te lo explicamos en la primera visita, con el plan por escrito.</p></div>
-                      <BotonWA className="blanco">Pedir cita</BotonWA>
-                    </div>
-                  )}
+                  {i === 1 && <CtaBlog tema={trat.nombre.split(" · ")[0].toLowerCase()} />}
                 </div>
               ))}
               <p>Si quieres saber más, lee la página de <Link to={`/tratamientos/${trat.slug}`}>{trat.nombre.toLowerCase()} en Valencia</Link>.</p>
+
+              <CtaBlog tema={trat.nombre.split(" · ")[0].toLowerCase()} titulo="Pide cita o pregúntanos" texto="Escríbenos por WhatsApp y te respondemos en horario de clínica. La primera valoración es sin coste." />
 
               <h2 id="preguntas">Preguntas frecuentes</h2>
               <Faq faqs={p.faqs} />
