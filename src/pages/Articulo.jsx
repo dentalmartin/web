@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Link, useParams } from "react-router";
 import { Reveal, Titular } from "../components/anim.jsx";
 import { CtaBlog, Check, Faq, Flecha, Foto, Migas, Retrato, TarjetaPost } from "../components/ui.jsx";
@@ -10,15 +11,31 @@ import NoEncontrada from "./NoEncontrada.jsx";
 
 const fechaLarga = (f) => new Date(f + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 
+// Un texto es una cadena o una lista de trozos { t, b?, i?, href? } (los artículos que llegan de Notion).
+function Texto({ v }) {
+  if (!Array.isArray(v)) return v;
+  return v.map((s, i) => {
+    let el = s.t;
+    if (s.href?.startsWith("/")) el = <Link to={s.href}>{el}</Link>;
+    else if (s.href?.startsWith("https://")) el = <a href={s.href} target="_blank" rel="noopener">{el}</a>;
+    if (s.b) el = <strong>{el}</strong>;
+    if (s.i) el = <em>{el}</em>;
+    return <Fragment key={i}>{el}</Fragment>;
+  });
+}
+
 function Bloque({ b }) {
-  if (b.p) return <p>{b.p}</p>;
-  if (b.ul) return <ul className="lista-check">{b.ul.map((x) => <li key={x}><Check />{x}</li>)}</ul>;
+  if (b.p) return <p><Texto v={b.p} /></p>;
+  if (b.h3) return <h3>{b.h3}</h3>;
+  if (b.ul) return <ul className="lista-check">{b.ul.map((x, i) => <li key={i}><Check /><span><Texto v={x} /></span></li>)}</ul>;
+  if (b.ol) return <ol className="lista-pasos">{b.ol.map((x, i) => <li key={i}><Texto v={x} /></li>)}</ol>;
+  if (b.aviso) return <div className="aviso" role="note">{b.aviso.map((x, i) => <p key={i}><Texto v={x} /></p>)}</div>;
   if (b.tabla)
     return (
       <div className="tabla-scroll">
         <table>
           <thead><tr>{b.tabla.columnas.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
-          <tbody>{b.tabla.filas.map((f) => <tr key={f[0]}>{f.map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody>
+          <tbody>{b.tabla.filas.map((f, n) => <tr key={n}>{f.map((c, i) => <td key={i}><Texto v={c} /></td>)}</tr>)}</tbody>
         </table>
       </div>
     );

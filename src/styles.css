@@ -948,3 +948,10 @@ h3, .h3 { font-size: clamp(1.1rem, 1.4vw, 1.3rem); }
 .cta-linea .cta-blog-tel { flex-basis: 100%; font-size: 0.88rem; }
 .prosa .cta-blog-tel a, .cta-blog-tel a { color: var(--blanco); background: none; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 560px) { .cta-blog-botones { width: 100%; } .cta-blog .boton { flex: 1 1 100%; justify-content: center; text-align: center; } }
+
+/* Artículos que llegan de Notion: subtítulos, pasos numerados y avisos */
+.prosa h3 { font-size: 1.3rem; margin: 1.6em 0 0.5em; }
+.lista-pasos { padding-left: 1.3em; margin: 0 0 1.4em; display: grid; gap: 10px; }
+.lista-pasos li::marker { color: var(--tierra); font-weight: 600; }
+.aviso { border-left: 3px solid var(--tierra); background: var(--hueso); border-radius: 0 var(--radio) var(--radio) 0; padding: 18px 22px; margin: 1.6em 0; }
+.aviso p:last-child { margin: 0; }

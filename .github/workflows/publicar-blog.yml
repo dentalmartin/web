@@ -1,0 +1,80 @@
+# Publica UN artículo del blog los martes y jueves entre las 12:00 y las 14:00 (hora de Madrid).
+# - Lo elige de Notion: Estado «Verificado» y «Validado por la clínica» marcado (CLAUDE.md, regla 3).
+# - Compila la web con el artículo antes de subir nada: si algo falla, no se publica.
+# - Después pasa la tarjeta a «Publicado» y lanza «Publicar web».
+# GitHub programa en hora UTC: tres horarios cubren verano e invierno; el script solo actúa entre
+# las 12 y las 14 de Madrid y como mucho una vez al día.
+# Necesita el secreto NOTION_TOKEN. Sin él, no hace nada.
+name: Publicar artículo del blog
+
+on:
+  schedule:
+    - cron: "0 10 * * 2,4"
+    - cron: "0 11 * * 2,4"
+    - cron: "0 12 * * 2,4"
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: "Publicar ya, aunque no sea martes o jueves de 12 a 14"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blog-publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar dependencias (exactas y sin scripts)
+        run: npm ci --ignore-scripts
+      - name: Elegir y preparar el artículo
+        id: preparar
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          FORZAR: ${{ inputs.forzar && '--forzar' || '' }}
+        run: |
+          if [ -z "$NOTION_TOKEN" ]; then echo "::notice::Falta el secreto NOTION_TOKEN: no se publica."; exit 0; fi
+          node scripts/publicar-desde-notion.mjs preparar $FORZAR
+      - name: Compilar y comprobar
+        if: steps.preparar.outputs.pagina != ''
+        run: |
+          npm run build
+          if find dist -name "*.map" -o -name ".env*" -o -name "_headers" | grep -q .; then echo "Archivo no permitido en dist"; exit 1; fi
+          for f in $(find dist -name "*.html"); do grep -q 'http-equiv="Content-Security-Policy"' "$f" || { echo "Falta la CSP en $f"; exit 1; }; done
+          test -f "dist/blog/${{ steps.preparar.outputs.slug }}.html"
+      - name: Subir el artículo
+        if: steps.preparar.outputs.pagina != ''
+        env:
+          TITULO: ${{ steps.preparar.outputs.titulo }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/blog-notion.json
+          git commit -m "Blog: publica «$TITULO» desde Notion"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Marcar como Publicado en Notion
+        if: steps.preparar.outputs.pagina != ''
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          PAGINA: ${{ steps.preparar.outputs.pagina }}
+        run: node scripts/publicar-desde-notion.mjs confirmar "$PAGINA"
+      - name: Lanzar «Publicar web»
+        if: steps.preparar.outputs.pagina != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml --ref main

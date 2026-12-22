@@ -3,11 +3,16 @@
 //   secciones → { id, titulo, bloques }; cada bloque es { p }, { ul }, { tabla: { columnas, filas } } o { consulta: { pregunta, respuesta } }
 //   faqs      → preguntas frecuentes (salen también como datos estructurados)
 
-export const CATEGORIAS_BLOG = [
-  { id: "todos", nombre: "Todos" },
+import DESDE_NOTION from "./blog-notion.json" with { type: "json" };
+
+// Las pestañas solo aparecen si hay algún artículo de esa categoría.
+const TODAS_LAS_CATEGORIAS = [
   { id: "ortodoncia", nombre: "Ortodoncia" },
-  { id: "peques", nombre: "Peques" },
+  { id: "implantes", nombre: "Implantes" },
+  { id: "protesis", nombre: "Prótesis" },
   { id: "estetica", nombre: "Estética" },
+  { id: "peques", nombre: "Peques" },
+  { id: "salud", nombre: "Salud dental" },
 ];
 
 // Artículos con borrador: true solo se ven en local (npm run dev): no se publican hasta que la clínica los apruebe.
@@ -342,7 +347,12 @@ const TODOS_LOS_POSTS = [
   },
 ];
 
-export const POSTS = TODOS_LOS_POSTS.filter((p) => !p.borrador || import.meta.env?.DEV);
+// blog-notion.json lo escribe scripts/publicar-desde-notion.mjs (martes y jueves). Los más recientes, primero.
+export const POSTS = [...TODOS_LOS_POSTS, ...DESDE_NOTION]
+  .filter((p) => !p.borrador || import.meta.env?.DEV)
+  .sort((a, b) => b.fecha.localeCompare(a.fecha));
+
+export const CATEGORIAS_BLOG = [{ id: "todos", nombre: "Todos" }, ...TODAS_LAS_CATEGORIAS.filter((c) => POSTS.some((p) => p.cat === c.id))];
 
 // Sin prototipo: una dirección como /…/constructor o /…/__proto__ no encuentra nada.
 export const postPorSlug = Object.assign(Object.create(null), Object.fromEntries(POSTS.map((p) => [p.slug, p])));

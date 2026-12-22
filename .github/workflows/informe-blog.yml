@@ -1,0 +1,43 @@
+# Informe de los lunes: Search Console (solo España) → Notion («Rendimiento del blog»).
+# Necesita los secretos GSC_SERVICE_ACCOUNT_JSON y NOTION_TOKEN (y opcional la variable GSC_SITE).
+# Sin ellos, no hace nada. Solo lee: no toca el código de la web.
+name: Informe semanal del blog
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+    inputs:
+      semana:
+        description: "Lunes de la semana a medir (AAAA-MM-DD). Vacío: la semana pasada"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  informe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Medir y escribir en Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE: ${{ vars.GSC_SITE }}
+          SEMANA: ${{ inputs.semana }}
+        run: |
+          if [ -z "$NOTION_TOKEN" ] || [ -z "$GSC_SERVICE_ACCOUNT_JSON" ]; then echo "::notice::Faltan las claves de Search Console o Notion: no se mide."; exit 0; fi
+          if [ -n "$SEMANA" ]; then
+            [[ "$SEMANA" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "Fecha no válida"; exit 1; }
+            node scripts/informe-gsc.mjs --semana "$SEMANA"
+          else
+            node scripts/informe-gsc.mjs
+          fi

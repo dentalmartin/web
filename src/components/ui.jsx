@@ -121,7 +121,7 @@ export function TarjetaPost({ p }) {
   return (
     <Link className="post" to={`/blog/${p.slug}`}>
       <div className="post-portada" aria-hidden="true">
-        {FOTO_POST[p.slug] ? <img className="post-foto" src={FOTO_POST[p.slug]} alt="" loading="lazy" /> : <img src="/img/monograma-m.png" alt="" width="189" height="189" loading="lazy" />}
+        {FOTO_POST[p.slug] || TRATAMIENTO_REAL.has(p.tratamiento) ? <img className="post-foto" src={FOTO_POST[p.slug] || FOTO_TRATAMIENTO(p.tratamiento)} alt="" loading="lazy" /> : <img src="/img/monograma-m.png" alt="" width="189" height="189" loading="lazy" />}
         <span>{p.catNombre}</span>
       </div>
       <p className="meta">{p.catNombre} · {p.minutos} min · {autor}</p>
